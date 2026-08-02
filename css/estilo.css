@@ -1,0 +1,219 @@
+/* Paleta extraída da identidade visual da Ambro Personalizados */
+:root {
+  --fundo: #fefdfb;
+  --texto: #2b2118;
+
+  --dourado-100: #f6e6c4;
+  --dourado-300: #dcb35e;
+  --dourado-500: #b77e09;
+  --dourado-600: #966707;
+  --dourado-700: #785206;
+
+  --bronze-100: #ebdfcc;
+  --bronze-400: #ac8e5f;
+  --bronze-700: #614a32;
+
+  --areia-50: #faf8f4;
+  --areia-100: #f3efe7;
+  --areia-200: #e8e1d3;
+  --areia-300: #d9cfbc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Cabeçalho */
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem 1.5rem;
+  text-align: center;
+}
+
+.cabecalho .logo {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+}
+
+.cabecalho h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--dourado-700);
+}
+
+/* Categorias */
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.categoria-botao {
+  border: 1px solid var(--dourado-300);
+  background: var(--fundo);
+  color: var(--dourado-700);
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.categoria-botao:hover {
+  background: var(--dourado-100);
+}
+
+.categoria-botao.ativa {
+  background: var(--dourado-500);
+  border-color: var(--dourado-500);
+  color: #fff;
+}
+
+/* Galeria */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .galeria {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .galeria {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .galeria {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.cartao {
+  background: var(--areia-50);
+  border: 1px solid var(--areia-200);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.cartao:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(183, 126, 9, 0.12);
+  border-color: var(--dourado-300);
+}
+
+.cartao-foto {
+  aspect-ratio: 1 / 1;
+  background: var(--areia-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.cartao-foto img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.cartao-codigo {
+  text-align: center;
+  padding: 0.6rem 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  color: var(--bronze-700);
+  border-top: 1px solid var(--areia-200);
+  background: var(--fundo);
+}
+
+.vazio {
+  text-align: center;
+  color: var(--bronze-400);
+  margin-top: 2rem;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 33, 24, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  z-index: 100;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-conteudo {
+  margin: 0;
+  max-width: min(90vw, 700px);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lightbox-conteudo img {
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--areia-50);
+}
+
+.lightbox-conteudo figcaption {
+  color: var(--dourado-100);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.lightbox-fechar {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 2.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
